@@ -1,1 +1,22 @@
+arr = [100,200,300,400]
+low = 0
+high = 1
+sum = 0
+res = 0
+n = len(arr)
+for i in range(low,high+1):
+    sum+=arr[i]
+print(sum)
 
+res = 0
+while high<n:
+    res = max(sum,res)
+    low+=1
+    high+=1
+    sum = sum-arr[low-1]
+    if high==n:
+        break
+    sum = sum+arr[high]
+
+print(res)
+    
