@@ -1,0 +1,17 @@
+arr=[1,2,4,5,6,4]
+low = 0
+high = 0
+cur_sum = 0
+res =float("inf")
+target = 5
+
+
+while(high<len(arr)):
+    cur_sum = cur_sum+arr[high]
+    while cur_sum>=target:
+        lent = high-low+1
+        res = min(res,lent)
+        cur_sum = cur_sum-arr[low]
+        low+=1
+    high+=1
+print(res)
